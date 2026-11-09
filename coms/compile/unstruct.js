@@ -678,6 +678,10 @@ var _invoke = function (t, getname, ret) {
                                 q.push(qe);
                             }
                         }
+                        else {
+                            splice(qe, 0, 0, { text: getdeepname(0), type: EXPRESS }, { text: "=", type: STAMP });
+                            name = [{ text: getdeepname(0), type: EXPRESS }];
+                        }
                     }
                     splice(o, by, ey - by, ...name);
                     cy = by + 1;
