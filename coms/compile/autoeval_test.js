@@ -104,9 +104,31 @@ t(`4-2-2`, '0');
 t(`1<<5-2-2`, '2');
 t(`1<<5-2-2<<1`, '4');
 t(`a<<5-2-2<<1`, 'a << 1 << 1');
-autoeval.debug = true;
 t(`1 + a<<5-2-2<<1`, '1 + a << 1 << 1');
 t(`1+1 + a<<5-2-2<<1`, '2 + a << 1 << 1');
 t(`1<<1 + a<<5-2-2<<1`, '1 << 1 + a << 1 << 1');
-autoeval.debug = false;
 t(`1+5*2*2+1`, '22');
+autoeval.debug = true;
+t(`
+var {
+    PI,
+} = Math;
+var R = 6378137;
+
+function x2lng(x, zoom) {
+    console.log(x,PI,180/PI/R)
+    return (pow(2, 26 - zoom) * x) * 180 / PI / R;
+}
+`,
+`
+var {
+    PI,
+} = Math;
+var R = 6378137;
+
+function x2lng(x, zoom) {
+    console.log(x, 3.141592653589793, 0.000008983152841195214)
+    return (pow(2, 26 - zoom) * x) * 0.000008983152841195214;
+}
+`)
+autoeval.debug = false;

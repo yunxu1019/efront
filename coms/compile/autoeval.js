@@ -25,6 +25,7 @@ var punc_2 = {
         return 1 / n + s;
     }
 };
+punc_2["*"] = punc_2["+"];
 var punc_3 = {
     "+"(n1, n2, s) {
         return +n1 + +n2 + s;
@@ -748,5 +749,6 @@ module.exports = function autoeval(body) {
     calculate(body);
     if (numberEnabled) removeEnv(used, envs, 'Number');
     if (mathEnabled) removeEnv(used, envs, 'Math');
+    punc_s = null;
     return body;
 }
